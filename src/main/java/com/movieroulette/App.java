@@ -11,14 +11,19 @@ public class App
         movieCollection.addMovie(new Movie("Stalker", false));
         movieCollection.addMovie(new Movie("A Few Good Man", false));
         movieCollection.addMovie(new Movie("Leon: The Professional", false));
+        movieCollection.addMovie(new Movie("Godzilla Minus One", true));
 
-        Movie randomMovie = movieCollection.getRandomMovie();
-        System.out.println(randomMovie.getTitle());
+        /*
+        Movie randomMovie1 = movieCollection.getRandomMovie(); 
+        System.out.println(randomMovie1.getTitle());
+        movieCollection.markMovieAsWatched(randomMovie1.getTitle());
 
-        movieCollection.markMovieAsWatched(randomMovie.getTitle());
+        Movie randomMovie2 = movieCollection.getRandomMovie();
+        System.out.println(randomMovie2.getTitle());
+        System.out.println(randomMovie2.isWatched());
+        */
 
-        Movie anotherRandomMovie = movieCollection.getRandomMovie();
-        System.out.println(anotherRandomMovie.getTitle());
+        movieCollection.listMovies(false);
 
     }
 }

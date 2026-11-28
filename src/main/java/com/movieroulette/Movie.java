@@ -15,6 +15,9 @@ public class Movie {
     //Name only constructor
     public Movie(String title) {
         this.title = title;
+        this.releaseYear = -1;
+        this.genre = "Unknown";
+        this.watched = false;
     }
 
 
@@ -32,6 +35,8 @@ public class Movie {
     //Constructor with only title and watched status
     public Movie(String title, boolean watched) {
         this.title = title;
+        this.releaseYear = -1;
+        this.genre = "Unknown";
         this.watched = watched;
     }
 

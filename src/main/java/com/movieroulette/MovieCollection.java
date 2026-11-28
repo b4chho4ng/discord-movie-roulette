@@ -29,9 +29,59 @@ public class MovieCollection {
             System.out.println("The list is empty!");
             return;
         }
-        System.out.println("The movie list contains: ");
-        for (Movie movie : movies) {
-            System.out.println(movie.getTitle());
+        System.out.println("========== MOVIE COLLECTION ==========\n");
+        
+        int watchedCounter = 0;
+        int unwatchedCounter = 0;
+        
+        for (int i = 0; i < movies.size(); i++) {
+            Movie movie = movies.get(i);
+            
+            //if-else inside loop to increment counters
+            if (movie.isWatched()) {
+                watchedCounter++;
+            } else {
+                unwatchedCounter++;
+            }
+
+
+            //Short hand if-else (ternary operator) to prevent printing out movies in wrong format
+            String year = (movie.getReleaseYear() == -1) ? "Unknown" : String.valueOf(movie.getReleaseYear());
+
+            String status = (movie.isWatched()) ? "Watched" : "Unwatched";
+
+            System.out.println((i+1) + ". " + movie.getTitle() + " (" + year + ") [" + status + "] ");
+        }
+
+        System.out.println("\nTotal movies: " + movies.size());
+        System.out.println("Watched movies: " + watchedCounter);
+        System.out.println("Unwatched movies: " + unwatchedCounter);
+    }
+
+
+
+    //PUBLIC METHOD TO LIST WATCHED MOVIES ONLY (OVERLOAD listMovies())
+    public void listMovies(boolean watched) {
+        if (movies.isEmpty()) {
+            System.out.println("The list is empty!");
+            return;
+        }
+        
+        if (watched) {
+            System.out.println("========== WATCHED MOVIES ==========\n");
+        } else {
+            System.out.println("========== UNWATCHED MOVIES ==========\n");
+        } 
+
+        int k = 1;
+        for (int i = 0; i < movies.size(); i++) {
+            Movie movie = movies.get(i);
+            
+            if (movie.isWatched() == watched) {
+                String year = (movie.getReleaseYear() == -1) ? "Unknown" : String.valueOf(movie.getReleaseYear());
+                System.out.println(k + ". " + movie.getTitle() + " (" + year + ")");
+                k++;
+            }
         }
     }
 
